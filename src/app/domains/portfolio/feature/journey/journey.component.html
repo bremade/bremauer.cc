@@ -1,0 +1,42 @@
+<section class="journey" id="experience">
+  <div class="container">
+    <app-section-header [title]="'journey.title' | transloco" [sub]="'journey.sub' | transloco" />
+
+    <ol class="timeline">
+      @for (j of items; track j.id) {
+        <li class="tl-item" [class.current]="j.current">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <h3 class="tl-role">{{ "journey." + j.id + ".role" | transloco }}</h3>
+              <time class="tl-period" [attr.datetime]="j.start">{{
+                "journey." + j.id + ".period" | transloco
+              }}</time>
+            </div>
+            <div class="tl-org">
+              <mat-icon [svgIcon]="icons[j.kind]" />
+              {{ "journey." + j.id + ".org" | transloco }}
+            </div>
+            @if (!j.noDesc) {
+              <p class="tl-desc">{{ "journey." + j.id + ".desc" | transloco }}</p>
+            }
+            @if (j.tags?.length) {
+              <ul class="tl-tags">
+                @for (tag of j.tags; track tag) {
+                  <li class="tl-tag">{{ tag }}</li>
+                }
+              </ul>
+            }
+            @if (j.link) {
+              <a class="tl-link" [href]="j.link" target="_blank" rel="noopener">
+                {{ "journey.related" | transloco }}
+                <mat-icon svgIcon="arrow" />
+                <span class="visually-hidden">{{ "skills.cert.new_tab" | transloco }}</span>
+              </a>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

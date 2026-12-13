@@ -1,0 +1,330 @@
+@use "breakpoints" as bp;
+
+// The Material prebuilt theme is loaded via angular.json; colors come from _tokens.scss.
+@use "tokens";
+
+// Base
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  // Height of the sticky header plus breathing room, so anchor targets
+  // land below it instead of underneath.
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+// View transitions for the filter pills (see injectViewTransition)
+::view-transition-group(skills-active-pill),
+::view-transition-group(projects-active-pill) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+// Section base
+section {
+  padding: 96px 0;
+}
+
+.hero,
+.journey,
+.articles {
+  background: var(--bg-dark);
+}
+.arsenal,
+.projects-section,
+.contact {
+  background: var(--bg-dark-2);
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-sub {
+  color: var(--text-dark-muted);
+  font-size: 16px;
+  max-width: 600px;
+}
+.section-head {
+  margin-bottom: 56px;
+}
+
+// Shared buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s,
+    background 0.2s;
+
+  svg {
+    display: block;
+  }
+}
+.btn-primary {
+  background: var(--accent-strong);
+  color: white;
+  &:hover {
+    background: color-mix(in srgb, var(--accent-strong) 85%, black);
+    transform: translateY(-1px);
+  }
+}
+.btn-ghost-dark {
+  background: var(--ghost-bg);
+  color: var(--text-dark);
+  border: 1px solid var(--border-dark-strong);
+  &:hover {
+    background: var(--ghost-bg-hover);
+  }
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: var(--ghost-bg);
+  color: var(--text-dark-dim);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+// Filter pills: mat-button-toggle-group restyled, shared by projects and skills
+mat-button-toggle-group.filter-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--card-dark);
+  padding: 5px;
+  border: none;
+  border-radius: 100px;
+  // One swipeable line on narrow screens; labels never wrap or clip.
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mat-button-toggle {
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--text-dark-muted);
+    border: none;
+    border-radius: 100px;
+    // Clip the (rectangular) ripple and focus overlay to the pill shape.
+    overflow: hidden;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      box-shadow 0.2s;
+
+    &:hover {
+      color: var(--text-dark);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+  }
+
+  // Only remove the divider here; a background would override the checked state below.
+  .mat-button-toggle + .mat-button-toggle {
+    border-left: none;
+  }
+
+  // --accent-strong, not --accent: white on --accent is only 3.9:1.
+  .mat-button-toggle-checked {
+    background: var(--accent-strong);
+    color: #fff;
+  }
+
+  .mat-button-toggle-button {
+    // Material defaults to Roboto, which isn't shipped.
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mat-button-toggle-label-content {
+    line-height: 36px;
+    padding: 0 18px;
+  }
+}
+
+// Below the tablet breakpoint the pill row scrolls, so fade its right edge as a hint.
+@media (max-width: bp.$md) {
+  mat-button-toggle-group.filter-pills {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+}
+
+// Hidden visually, still read by screen readers.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Proficiency meter: four segments, filled from the left (expert = 4, learning = 1).
+.level-meter {
+  display: inline-flex;
+  gap: 3px;
+  flex-shrink: 0;
+
+  span {
+    width: 10px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--bar-track);
+  }
+  span.on {
+    background: var(--accent);
+  }
+}
+
+// Material form fields, styled for the dark contact card
+.mat-mdc-form-field {
+  width: 100%;
+  // Material defaults to Roboto, which isn't shipped.
+  --mat-form-field-container-text-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mat-form-field-container-text-size: 14px;
+  --mat-form-field-subscript-text-font: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  .mdc-text-field--outlined .mdc-notched-outline__leading,
+  .mdc-text-field--outlined .mdc-notched-outline__notch,
+  .mdc-text-field--outlined .mdc-notched-outline__trailing {
+    border-color: var(--border-dark-strong) !important;
+  }
+  &.mat-focused .mdc-notched-outline__leading,
+  &.mat-focused .mdc-notched-outline__notch,
+  &.mat-focused .mdc-notched-outline__trailing {
+    border-color: var(--accent) !important;
+  }
+  .mat-mdc-input-element {
+    color: var(--text-dark);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 14px;
+  }
+  .mdc-text-field {
+    background: var(--bg-dark) !important;
+    border-radius: 10px;
+  }
+  .mat-mdc-floating-label {
+    color: var(--text-dark-dim) !important;
+    font-size: 14px;
+  }
+  &.mat-focused .mat-mdc-floating-label {
+    color: var(--accent-text) !important;
+  }
+  .mat-mdc-form-field-hint-wrapper,
+  .mat-mdc-form-field-error-wrapper {
+    padding: 0;
+  }
+}
+
+// Touch: 44px minimum hit targets for shared controls
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+  mat-button-toggle-group.filter-pills .mat-button-toggle-label-content {
+    line-height: 44px;
+  }
+}
+
+// Responsive
+@media (max-width: bp.$sm) {
+  section {
+    padding: 48px 0;
+  }
+  .section-title {
+    font-size: 32px;
+  }
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

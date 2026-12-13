@@ -1,0 +1,111 @@
+@use "../../../../../styles/breakpoints" as bp;
+
+.hero {
+  padding: 88px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgb(var(--accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.25);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.04;
+  margin-bottom: 24px;
+}
+h1 .accent {
+  color: var(--accent-text);
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-dark-muted);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+}
+
+.btn mat-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 420px;
+  border-radius: 18px;
+  border: 1px solid var(--border-dark-strong);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--stripe-color) 0px,
+      var(--stripe-color) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    linear-gradient(135deg, var(--photo-grad-from), var(--photo-grad-to));
+  position: relative;
+  overflow: hidden;
+  justify-self: end;
+  box-shadow: var(--body-shadow);
+}
+
+.photo-img {
+  // Keep the portrait's aspect ratio inside the square card.
+  object-fit: cover;
+}
+
+@media (max-width: bp.$md) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .hero-photo {
+    max-width: 320px;
+    justify-self: start;
+  }
+  h1 {
+    font-size: 48px;
+  }
+}
+@media (max-width: bp.$sm) {
+  .hero {
+    padding: 40px 0 56px;
+  }
+  // Photo first on phones, so it doesn't sit below the fold.
+  .hero-photo {
+    order: -1;
+    max-width: 200px;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw + 1rem, 2.5rem);
+  }
+}

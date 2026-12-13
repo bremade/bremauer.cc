@@ -1,0 +1,34 @@
+<section class="hero" id="about">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="badge">
+          {{ (owner.available ? "hero.badge_open" : "hero.badge_busy") | transloco }}
+        </div>
+        <h1>
+          {{ "hero.greeting" | transloco }}<br />
+          {{ "hero.tagline_pre" | transloco
+          }}<span class="accent">{{ "hero.tagline_accent" | transloco }}</span
+          >{{ "hero.tagline_post" | transloco }}
+        </h1>
+        <p class="lead">{{ "hero.bio" | transloco }}</p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">
+            {{ "hero.cta_work" | transloco }}&nbsp;<mat-icon svgIcon="arrow" />
+          </a>
+          <a href="#contact" class="btn btn-ghost-dark">{{ "hero.cta_contact" | transloco }}</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img
+          class="photo-img"
+          ngSrc="/images/profile.webp"
+          alt="Portrait of Jan Bremauer"
+          fill
+          priority
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+<div class="skill-card">
+  <div class="skill-head">
+    <div class="skill-icon">
+      <mat-icon [svgIcon]="skill().icon" />
+    </div>
+    <div>
+      <h3 class="skill-name">{{ skill().name }}</h3>
+      <div class="skill-sub">{{ "skills.items." + skill().id + ".sub" | transloco }}</div>
+    </div>
+  </div>
+  <div class="skill-level">
+    <span class="level-meter" aria-hidden="true">
+      @for (step of steps; track step) {
+        <span [class.on]="step <= filled()"></span>
+      }
+    </span>
+    {{ "skills.level." + skill().level + ".label" | transloco }}
+  </div>
+</div>

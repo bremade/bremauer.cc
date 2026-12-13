@@ -1,0 +1,67 @@
+name: "[Deploy] Deliver release"
+run-name: Deploy ${{ inputs.release }} to remote - triggered by @${{ github.actor }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release tag to deploy (e.g. v1.2.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate release tag format
+        run: |
+          if [[ ! "$RELEASE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$RELEASE' is not a valid release tag (expected vX.Y.Z)"
+            exit 1
+          fi
+        env:
+          RELEASE: ${{ inputs.release }}
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.release }}
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Upload build to a new release directory
+        uses: burnett01/rsync-deployments@2cbb5ed94b73d111d07a40b071b1c7d3c0272435 # v9
+        with:
+          switches: -avzr --delete
+          path: dist/bremauer-cc/browser/
+          remote_path: ${{ vars.DEPLOY_BASE_PATH }}/releases/${{ inputs.release }}/
+          remote_host: ${{ secrets.DEPLOY_SSH_HOST }}
+          remote_port: ${{ secrets.DEPLOY_SSH_PORT || 22 }}
+          remote_user: ${{ secrets.DEPLOY_SSH_USER }}
+          remote_key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Point "current" at the new release and clean up old ones
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.DEPLOY_SSH_HOST }}
+          username: ${{ secrets.DEPLOY_SSH_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_SSH_PORT || 22 }}
+          envs: BASE,RELEASE
+          script: |
+            set -e
+            ln -sfn "$BASE/releases/$RELEASE" "$BASE/current"
+            cd "$BASE/releases" && ls -1t | tail -n +6 | xargs -r rm -rf
+        env:
+          BASE: ${{ vars.DEPLOY_BASE_PATH }}
+          RELEASE: ${{ inputs.release }}

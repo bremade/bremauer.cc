@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jan Bremauer | Fullstack Software Developer</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta
+      name="description"
+      content="Jan Bremauer, fullstack software developer in Munich building cloud applications with Java, Angular, and Kubernetes on AWS."
+    />
+    <link rel="canonical" href="https://bremauer.cc/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://bremauer.cc/" />
+    <meta property="og:title" content="Jan Bremauer | Fullstack Software Developer" />
+    <meta
+      property="og:description"
+      content="Fullstack software developer in Munich building cloud applications with Java, Angular, and Kubernetes on AWS."
+    />
+    <meta property="og:image" content="https://bremauer.cc/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jan Bremauer | Fullstack Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Fullstack software developer in Munich building cloud applications with Java, Angular, and Kubernetes on AWS."
+    />
+    <meta name="twitter:image" content="https://bremauer.cc/images/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jan Bremauer",
+        "url": "https://bremauer.cc/",
+        "image": "https://bremauer.cc/images/profile.png",
+        "jobTitle": "Fullstack Software Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Munich",
+          "addressCountry": "DE"
+        },
+        "sameAs": ["https://github.com/bremade", "https://www.linkedin.com/in/janbremauer"]
+      }
+    </script>
+    <base href="/" />
+    <!-- Apply the theme before first paint. Mirrors ThemeService.initialTheme(). -->
+    <script>
+      try {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>
