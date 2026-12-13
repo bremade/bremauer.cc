@@ -40,7 +40,7 @@ jobs:
       - run: pnpm build
 
       - name: Upload build to a new release directory
-        uses: burnett01/rsync-deployments@2cbb5ed94b73d111d07a40b071b1c7d3c0272435 # v9
+        uses: burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2 # v9
         with:
           switches: -avzr --delete
           path: dist/bremauer-cc/browser/
