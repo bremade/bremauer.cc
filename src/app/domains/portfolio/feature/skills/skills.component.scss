@@ -270,7 +270,7 @@
   }
   &.planned {
     background: color-mix(in srgb, var(--status-planned) 12%, transparent);
-    color: color-mix(in srgb, var(--status-planned) 80%, var(--text-dark));
+    color: color-mix(in srgb, var(--status-planned) 50%, var(--text-dark));
   }
   .badge-dot {
     width: 6px;
@@ -289,7 +289,7 @@
 }
 .cert-next-label {
   font-weight: 600;
-  color: color-mix(in srgb, var(--status-planned) 80%, var(--text-dark));
+  color: color-mix(in srgb, var(--status-planned) 50%, var(--text-dark));
 }
 
 @media (max-width: bp.$md) {
