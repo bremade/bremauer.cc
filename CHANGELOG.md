@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/bremade/bremauer.cc/compare/v1.0.0...v1.1.0) (2026-12-13)
+
+
+### Features
+
+* **projects:** add T3 Agent Deck project card ([#18](https://github.com/bremade/bremauer.cc/issues/18)) ([f1d934c](https://github.com/bremade/bremauer.cc/commit/f1d934c46b8398189d972fd1e11073cbabbb74e7))
+
 ## 1.0.0 (2026-12-13)
 
 
