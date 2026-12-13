@@ -16,7 +16,7 @@ Material provides accessible building blocks: button toggles for the filters, to
 
 ## Vitest and Storybook
 
-Both run on Vite through the Analog plugins (`@analogjs/vitest-angular`, `@analogjs/storybook-angular`), so tests and stories compile Angular the same way. Tests run in jsdom. The `@bremauer/*` path alias is read from `tsconfig.json` via `vite-tsconfig-paths`.
+Both run on Vite through the Analog plugins (`@analogjs/vitest-angular`, `@analogjs/storybook-angular`), so tests and stories compile Angular the same way. Tests run in jsdom. The `@bremauer/*` path alias is read from `tsconfig.json` via Vite's native `resolve.tsconfigPaths`.
 
 ## Not used
 

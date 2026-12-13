@@ -1,10 +1,10 @@
 /// <reference types="vitest" />
 import { defineConfig } from "vite";
 import angular from "@analogjs/vite-plugin-angular";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-  plugins: [angular(), tsconfigPaths()],
+  plugins: [angular()],
+  resolve: { tsconfigPaths: true },
   test: {
     globals: true,
     environment: "jsdom",
