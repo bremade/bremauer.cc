@@ -1,0 +1,29 @@
+<section class="projects-section" id="projects">
+  <div class="container">
+    <div class="projects-head">
+      <div>
+        <h2 class="section-title">{{ "projects.title" | transloco }}</h2>
+        <p class="section-sub">{{ "projects.sub" | transloco }}</p>
+      </div>
+
+      <mat-button-toggle-group
+        class="filter-pills"
+        hideSingleSelectionIndicator
+        [value]="activeFilter()"
+        (change)="setFilter($event.value)"
+      >
+        @for (filter of filters; track filter) {
+          <mat-button-toggle [value]="filter">
+            {{ "projects.filter." + filter | transloco }}
+          </mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </div>
+
+    <div class="projects-grid">
+      @for (p of visible(); track p.id) {
+        <app-project-card [project]="p" />
+      }
+    </div>
+  </div>
+</section>

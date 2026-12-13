@@ -1,0 +1,13 @@
+<a [href]="article().link" target="_blank" rel="noopener" class="article-card">
+  <div class="article-thumb {{ article().thumb }}">
+    <img class="thumb-art" [src]="article().art" alt="" />
+  </div>
+  <div class="article-body">
+    <div class="article-meta">{{ article().meta }}</div>
+    <div class="article-title">{{ "articles.items." + article().id + ".title" | transloco }}</div>
+    <p class="article-excerpt">
+      {{ "articles.items." + article().id + ".excerpt" | transloco }}
+    </p>
+  </div>
+  <span class="visually-hidden">{{ "skills.cert.new_tab" | transloco }}</span>
+</a>

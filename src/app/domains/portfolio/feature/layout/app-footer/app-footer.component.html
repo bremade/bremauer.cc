@@ -1,0 +1,41 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <a href="#about" class="logo">
+          <span class="logo-mark"><mat-icon svgIcon="code" /></span>
+          bremauer.cc
+        </a>
+        <span class="footer-copy">&copy; {{ year }} Jan Bremauer</span>
+      </div>
+
+      <span class="footer-built"
+        >{{ "footer.built.pre" | transloco }} <mat-icon svgIcon="heart" />
+        {{ "footer.built.post" | transloco }}</span
+      >
+
+      <nav class="footer-links">
+        <a class="footer-legal" [href]="'footer.imprint_url' | transloco">{{
+          "footer.imprint" | transloco
+        }}</a>
+        <a class="footer-legal" [href]="'footer.privacy_url' | transloco">{{
+          "footer.privacy" | transloco
+        }}</a>
+        <a
+          [href]="owner.social.github"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'GitHub ' + ('skills.cert.new_tab' | transloco)"
+          ><mat-icon svgIcon="github"
+        /></a>
+        <a
+          [href]="owner.social.linkedin"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'LinkedIn ' + ('skills.cert.new_tab' | transloco)"
+          ><mat-icon svgIcon="linkedin"
+        /></a>
+      </nav>
+    </div>
+  </div>
+</footer>

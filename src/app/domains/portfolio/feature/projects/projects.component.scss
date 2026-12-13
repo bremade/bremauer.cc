@@ -1,0 +1,46 @@
+@use "../../../../../styles/breakpoints" as bp;
+
+.projects-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+// View transition name for the active pill; must be unique per section.
+.filter-pills .mat-button-toggle-checked {
+  view-transition-name: projects-active-pill;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  // Equal rows, so every card has the height of the tallest one.
+  grid-auto-rows: 1fr;
+  gap: 22px;
+}
+
+@media (max-width: bp.$md) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: bp.$sm) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.projects-head .section-sub {
+  margin-top: 10px;
+}
+
+// Stack title above the filter so the pill strip gets the full width.
+@media (max-width: bp.$md) {
+  .projects-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

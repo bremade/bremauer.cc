@@ -1,0 +1,29 @@
+@use "../../../../../styles/breakpoints" as bp;
+
+.articles-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+  gap: 24px;
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: bp.$md) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: bp.$sm) {
+  .articles-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

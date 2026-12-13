@@ -1,0 +1,119 @@
+@use "../../../../../../styles/breakpoints" as bp;
+
+.footer {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+  padding: 22px 0;
+}
+
+// Three equal outer columns keep the middle text centred on the page.
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+// Touch: 44px tall tap target for the home link.
+@media (pointer: coarse) {
+  .logo {
+    min-height: 44px;
+  }
+}
+
+.logo-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  color: white;
+  flex-shrink: 0;
+  mat-icon {
+    width: 12px;
+    height: 12px;
+    font-size: 12px;
+  }
+}
+
+.footer-copy,
+.footer-built {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-dark-dim);
+  white-space: nowrap;
+  mat-icon {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+  }
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+
+  a {
+    display: grid;
+    color: var(--text-dark-muted);
+    transition: color 0.2s;
+    &:hover {
+      color: var(--text-dark);
+    }
+  }
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+  .footer-legal {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+// Touch: pad the icon links to a 44px hit area; negative margin keeps the layout unchanged.
+@media (pointer: coarse) {
+  .footer-links a {
+    padding: 13px;
+    margin: -13px;
+  }
+}
+
+@media (max-width: bp.$sm) {
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .footer-copy,
+  .footer-built {
+    display: none;
+  }
+  // Room for the legal links next to the icons at 360px.
+  .footer-links {
+    gap: 12px;
+  }
+}

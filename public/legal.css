@@ -1,0 +1,61 @@
+/* Plain styles for the static legal pages; colors mirror the site's light/dark tokens. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #0b0f1a;
+  --muted: #5a6374;
+  --link: #1d63db;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0e1a;
+  --ink: #ffffff;
+  --muted: #8b95ad;
+  --link: #5c95ff;
+}
+/* Without JavaScript, follow the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0a0e1a;
+    --ink: #ffffff;
+    --muted: #8b95ad;
+    --link: #5c95ff;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+h1 {
+  font-size: 36px;
+  line-height: 1.1;
+  margin: 32px 0 24px;
+}
+h2 {
+  font-size: 18px;
+  margin: 32px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.back,
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+}

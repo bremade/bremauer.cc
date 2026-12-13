@@ -1,0 +1,112 @@
+<header class="header" (keydown.escape)="closeMenuAndRefocus()">
+  <div class="header-inner">
+    <a href="#about" class="logo">
+      <span class="logo-mark">
+        <mat-icon svgIcon="code" />
+      </span>
+      bremauer.cc
+    </a>
+
+    <nav class="nav">
+      @for (link of links; track link.href) {
+        <a [href]="link.href">{{ link.label | transloco }}</a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="icon-btn social"
+        [href]="owner.social.github"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="'GitHub ' + ('skills.cert.new_tab' | transloco)"
+        ><mat-icon svgIcon="github"
+      /></a>
+      <a
+        class="icon-btn social"
+        [href]="owner.social.linkedin"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="'LinkedIn ' + ('skills.cert.new_tab' | transloco)"
+        ><mat-icon svgIcon="linkedin"
+      /></a>
+      <button
+        class="icon-btn theme-toggle"
+        [matTooltip]="theme.isDark() ? ('nav.to_light' | transloco) : ('nav.to_dark' | transloco)"
+        (click)="theme.toggle()"
+        [attr.aria-label]="
+          theme.isDark() ? ('nav.to_light' | transloco) : ('nav.to_dark' | transloco)
+        "
+      >
+        <mat-icon [svgIcon]="theme.isDark() ? 'sun' : 'moon'" />
+      </button>
+
+      <button
+        class="lang-toggle"
+        (click)="language.toggle()"
+        [attr.aria-label]="
+          (language.lang() === 'en' ? 'nav.switch_to_de' : 'nav.switch_to_en') | transloco
+        "
+      >
+        {{ "nav.lang_toggle" | transloco }}
+      </button>
+
+      @if (owner.available) {
+        <a href="mailto:{{ owner.email }}" class="btn btn-primary cv-btn">
+          <mat-icon svgIcon="download" /> {{ "nav.download_cv" | transloco }}
+        </a>
+      }
+
+      <button
+        #menuToggle
+        class="icon-btn menu-toggle"
+        type="button"
+        [attr.aria-controls]="menuOpen() ? 'mobile-menu' : null"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="(menuOpen() ? 'nav.close_menu' : 'nav.open_menu') | transloco"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <mat-icon [svgIcon]="menuOpen() ? 'x' : 'menu'" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Focus moves into the panel on open. Only Escape returns it to the button: refocusing after a
+       link tap would cancel the smooth scroll to the section. -->
+  @if (menuOpen()) {
+    <nav class="mobile-menu" id="mobile-menu" cdkTrapFocus>
+      @for (link of links; track link.href) {
+        <a #firstMenuLink class="mobile-link" [href]="link.href" (click)="menuOpen.set(false)">{{
+          link.label | transloco
+        }}</a>
+      }
+      <div class="mobile-footer">
+        <a
+          class="icon-btn"
+          [href]="owner.social.github"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'GitHub ' + ('skills.cert.new_tab' | transloco)"
+          ><mat-icon svgIcon="github"
+        /></a>
+        <a
+          class="icon-btn"
+          [href]="owner.social.linkedin"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'LinkedIn ' + ('skills.cert.new_tab' | transloco)"
+          ><mat-icon svgIcon="linkedin"
+        /></a>
+        <button
+          class="lang-toggle"
+          (click)="language.toggle()"
+          [attr.aria-label]="
+            (language.lang() === 'en' ? 'nav.switch_to_de' : 'nav.switch_to_en') | transloco
+          "
+        >
+          {{ "nav.lang_toggle" | transloco }}
+        </button>
+      </div>
+    </nav>
+  }
+</header>

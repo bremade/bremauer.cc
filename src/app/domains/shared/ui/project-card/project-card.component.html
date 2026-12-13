@@ -1,0 +1,23 @@
+<div class="project-card">
+  <div class="project-thumb {{ project().thumb }}">
+    <img class="thumb-art" [src]="project().art" alt="" />
+  </div>
+  <div class="project-tags">
+    @for (tag of project().tags; track tag) {
+      <span class="tag">{{ tag }}</span>
+    }
+  </div>
+  <div class="project-body">
+    <div class="project-title">
+      {{ project().title }}
+      @if (project().archived) {
+        <span class="archived">{{ "projects.archived" | transloco }}</span>
+      }
+    </div>
+    <p class="project-desc">{{ "projects.items." + project().id + ".desc" | transloco }}</p>
+    <a [href]="project().link" target="_blank" rel="noopener" class="project-link">
+      {{ "projects.view" | transloco }}&nbsp;<mat-icon svgIcon="arrow" />
+      <span class="visually-hidden">{{ "skills.cert.new_tab" | transloco }}</span>
+    </a>
+  </div>
+</div>

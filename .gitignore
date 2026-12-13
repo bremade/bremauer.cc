@@ -1,0 +1,27 @@
+# build output
+dist/
+storybook-static/
+
+# Angular CLI build cache
+.angular/
+
+# dependencies
+node_modules/
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# IDE
+.idea/
+
+# local notes
+docs/private/
+
+# test output
+coverage/
+playwright-report/
+test-results/
