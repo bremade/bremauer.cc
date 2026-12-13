@@ -170,6 +170,9 @@
       "availability-checker": {
         "desc": "Windows tool that watches microphone usage and drives a physical availability lamp, so nobody walks into a meeting."
       },
+      "t3-agent-deck": {
+        "desc": "Stream Deck plugin for T3 Code: live agent status per key, one press to open the thread, and Claude session and weekly usage gauges."
+      },
       "portfolio": {
         "desc": "This site: Angular with prerendering, Transloco, Vitest, Storybook and a CI pipeline."
       },
