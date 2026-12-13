@@ -164,6 +164,15 @@ export class PortfolioData {
       art: "/art/portfolio.svg",
     },
     {
+      id: "t3-agent-deck",
+      title: "T3 Agent Deck",
+      tags: ["JAVASCRIPT", "STREAM DECK"],
+      cat: ["tools"],
+      thumb: "thumb-2",
+      link: "https://github.com/bremade/t3-agent-deck",
+      art: "/art/t3-agent-deck.svg",
+    },
+    {
       id: "track-your-stop",
       title: "TrackYourStop",
       tags: ["FLUTTER", "DART"],
