@@ -55,7 +55,7 @@
     "@angular/ssr": "^21.2.25",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
-    "@fontsource/space-grotesk": "^5.2.10",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@jsverse/transloco": "^8.4.0",
     "lucide-static": "^1.24.0",
     "rxjs": "^7.8.2",
