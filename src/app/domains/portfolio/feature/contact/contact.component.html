@@ -58,8 +58,9 @@
             <!-- Shown first, so visitors learn the form cannot send before they type. -->
             <p class="form-note" id="contact-form-note">
               {{ "contact.form_note_pre" | transloco }}
-              <a [href]="'mailto:' + owner.email">{{ owner.email }}</a
-              >{{ "contact.form_note_post" | transloco }}
+              <a [href]="'mailto:' + owner.email">{{ owner.email }}</a>{{
+                "contact.form_note_post" | transloco
+              }}
             </p>
             <div class="form-row">
               <div class="field">
