@@ -1,0 +1,10 @@
+dist/
+coverage/
+storybook-static/
+node_modules/
+pnpm-lock.yaml
+*.tsbuildinfo
+CHANGELOG.md
+.release-please-manifest.json
+playwright-report/
+test-results/

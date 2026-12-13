@@ -1,0 +1,233 @@
+{
+  "nav": {
+    "about": "Über mich",
+    "skills": "Fähigkeiten",
+    "experience": "Erfahrung",
+    "projects": "Projekte",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "download_cv": "Lebenslauf",
+    "to_light": "Zum hellen Design wechseln",
+    "to_dark": "Zum dunklen Design wechseln",
+    "lang_toggle": "EN",
+    "switch_to_de": "Sprache auf DE umstellen",
+    "switch_to_en": "Sprache auf EN umstellen",
+    "open_menu": "Menü öffnen",
+    "close_menu": "Menü schließen"
+  },
+  "hero": {
+    "badge_busy": "Aktuell bei doubleSlash",
+    "badge_open": "Offen für neue Rollen",
+    "greeting": "Hallo, ich bin Jan.",
+    "tagline_pre": "Ich entwickle ",
+    "tagline_accent": "Cloud",
+    "tagline_post": "-Systeme.",
+    "bio": "Fullstack-Softwareentwickler mit mehrjähriger AWS-Erfahrung. Ich entwickle Cloud-Anwendungen mit Java (Spring Boot, Quarkus), Angular und Kubernetes. Ich suche pragmatische Lösungen statt perfekter Theorie, übernehme Verantwortung für Codequalität und Architektur und bleibe neugierig, im Homelab genauso wie im Beruf.",
+    "cta_work": "Meine Projekte",
+    "cta_contact": "Kontakt"
+  },
+  "skills": {
+    "title": "Womit ich arbeite",
+    "sub": "Tools, auf die ich täglich setze, und einige, die ich mir einfach aus Interesse anschaue.",
+    "proficiency_guide": "Was bedeuten die Level?",
+    "level": {
+      "expert": {
+        "label": "Experte",
+        "desc": "Täglicher professioneller Einsatz. Ich entwickle damit eigenständig Entwürfe und vermittle anderen den kompetenten Umgang damit.“"
+      },
+      "advanced": {
+        "label": "Fortgeschritten",
+        "desc": "Solide Berufserfahrung. Ich arbeite selbstständig und kenne die Stolperfallen."
+      },
+      "working": {
+        "label": "Praxiswissen",
+        "desc": "In echten Projekten eingesetzt. Ich komme voran, schlage aber manches nach."
+      },
+      "learning": {
+        "label": "Am Lernen",
+        "desc": "Ich bin noch in der Lernphase oder habe es nur kurz genutzt."
+      }
+    },
+    "creds": "Zertifikate",
+    "cert": {
+      "active": "Aktiv",
+      "in-progress": "In Bearbeitung",
+      "planned": "Geplant",
+      "valid_until": "gültig bis {{ year }}",
+      "next": "Als Nächstes",
+      "new_tab": "(öffnet in neuem Tab)"
+    },
+    "filter": {
+      "core": "Schwerpunkte",
+      "all": "Alle",
+      "lang": "Sprachen",
+      "devops": "DevOps",
+      "db": "Datenbanken",
+      "frameworks": "Frameworks",
+      "tools": "Tools",
+      "os": "Betriebssysteme"
+    },
+    "pager_nav": "Skill-Seiten",
+    "pager_prev": "Vorherige Seite",
+    "pager_next": "Nächste Seite",
+    "count": "{{ shown }} von {{ total }} Skills",
+    "items": {
+      "java": { "sub": "Core · Streams · Nebenläufigkeit" },
+      "typescript-js": { "sub": "Frontend & Tooling" },
+      "golang": { "sub": "Backend & CLIs" },
+      "python": { "sub": "Scripting & Automatisierung" },
+      "csharp-c": { "sub": "Serverless & Embedded" },
+      "aws": { "sub": "Cloud-Infrastruktur" },
+      "docker": { "sub": "Containerisierung" },
+      "kubernetes": { "sub": "Orchestrierung · Helm" },
+      "terraform": { "sub": "IaC · Terragrunt" },
+      "github-actions": { "sub": "CI/CD-Automatisierung" },
+      "argocd": { "sub": "GitOps-Deployment" },
+      "prometheus-grafana": { "sub": "Monitoring & Observability" },
+      "postgresql": { "sub": "Relationale Datenbank" },
+      "dynamodb": { "sub": "AWS NoSQL" },
+      "mysql": { "sub": "Relationale Datenbank" },
+      "oracledb": { "sub": "Enterprise-Datenbank" },
+      "mongodb": { "sub": "Dokumentendatenbank" },
+      "spring-boot": { "sub": "Java-Framework" },
+      "angular": { "sub": "Frontend-Framework" },
+      "quarkus": { "sub": "Cloud-native Java" },
+      "reactjs": { "sub": "Frontend-Framework" },
+      "nodejs": { "sub": "JavaScript-Runtime" },
+      "flutter": { "sub": "Mobile, plattformübergreifend" },
+      "android": { "sub": "Mobile Entwicklung" },
+      "intellij-idea": { "sub": "Primäre IDE" },
+      "git": { "sub": "Versionsverwaltung" },
+      "junit-mockito": { "sub": "Unit- & Integrationstests" },
+      "ai-assisted-coding": { "sub": "Copilot · Cursor · Claude Code" },
+      "maven-gradle": { "sub": "Build-Tools" },
+      "playwright-cucumber": { "sub": "E2E-Tests" },
+      "vs-code": { "sub": "Code-Editor" },
+      "arduino": { "sub": "Embedded-Projekte" },
+      "linux": { "sub": "Debian · Fedora · Arch" },
+      "macos": { "sub": "Entwicklungsrechner" },
+      "windows": { "sub": "Alltagssystem" }
+    }
+  },
+  "journey": {
+    "title": "Wo ich gearbeitet habe",
+    "sub": "Mein Beitrag und Wachstum in der Tech-Branche.",
+    "related": "Zum Artikel",
+    "tech-lead-2025": {
+      "role": "Technical Lead & Senior Software Engineer",
+      "org": "doubleSlash Net-Business GmbH",
+      "period": "06/2025 – heute",
+      "desc": "Technische Gesamtverantwortung für produktive Cloud-Services auf AWS – von der Konzeption über die Entwicklung bis zur Inbetriebnahme neuer Microservices (Frontend und Backend). Einführung und Etablierung von GitOps mit ArgoCD, technisches Eskalationsmanagement für weltweit eingesetzte Unternehmenssoftware sowie Ausbildung und Mentoring von Nachwuchskräften. Konzeption und Durchführung einer internen Schulungsreihe zu AI-Assisted Coding."
+    },
+    "guest-lecturer-rwu": {
+      "role": "Gastdozent: AI-Assisted Coding",
+      "org": "Hochschule Ravensburg-Weingarten (RWU)",
+      "period": "01/2024 – heute",
+      "desc": "Software-Engineering-Gastvorlesung zu AI-Assisted Coding mit praktischer Erfahrung aus der Industrie mit Tools wie Copilot und Claude Code."
+    },
+    "fullstack-dev-2021": {
+      "role": "Software Engineer",
+      "org": "doubleSlash Net-Business GmbH",
+      "period": "10/2021 – 06/2025",
+      "desc": "Migration mehrerer On-Premise-Services in die AWS Cloud mit Docker und Kubernetes, schrittweise Ablösung monolithischer Legacy-Anwendungen durch eigenständige Microservices sowie Entwicklung von REST-APIs und Angular-Frontends für international genutzte B2B-Software. Aufbau automatisierter E2E-Testsuiten mit Playwright und Cucumber, enge Zusammenarbeit mit internationalen Kunden im Scrum-Prozess, Rufbereitschaft und Einarbeitung neuer Teammitglieder."
+    },
+    "bachelor-thesis": {
+      "role": "Bachelorarbeit",
+      "org": "doubleSlash Net-Business GmbH",
+      "period": "02/2021 – 08/2021",
+      "desc": "Konzeption und Entwicklung eines Evaluations-Frameworks zum systematischen Vergleich von Serverless-Lösungen auf Kubernetes (OpenFaaS, Knative, Fission) sowie Implementierung einer automatisierten Software-Lizenzsignierung mittels Serverless-Functions, bereitgestellt in der Azure Cloud."
+    },
+    "intern-working-student": {
+      "role": "Praktikum & Werkstudent",
+      "org": "doubleSlash Net-Business GmbH",
+      "period": "09/2020 – 02/2021",
+      "desc": "Feature-Entwicklung im Backend (Spring Boot) im agilen Team: Bugfixes, Refactoring zur Verbesserung der Code-Qualität, Unit- und Integrationstests mit JUnit und Mockito sowie erste praktische Erfahrungen mit Docker und CI/CD."
+    },
+    "bsc-cs": {
+      "role": "B.Sc. Informatik",
+      "org": "Hochschule München",
+      "period": "10/2017 – 10/2021"
+    }
+  },
+  "projects": {
+    "title": "Was ich gebaut habe",
+    "sub": "Jedes Projekt verlinkt auf seinen Code bei GitHub.",
+    "archived": "Archiviert",
+    "view": "Projekt ansehen",
+    "filter": {
+      "all": "Alle Projekte",
+      "web": "Web",
+      "mobile": "Mobile",
+      "tools": "Tools & Automatisierung"
+    },
+    "items": {
+      "track-your-stop": {
+        "desc": "Flutter-App, die Abfahrten des öffentlichen Nahverkehrs in Echtzeit verfolgt und dich mit aktuellen Meldungen informiert."
+      },
+      "chess": {
+        "desc": "Browser-Schachspiel mit Svelte, Svelte Stores und Rollup."
+      },
+      "availability-checker": {
+        "desc": "Windows-Tool, das die Mikrofonnutzung überwacht und eine physische Verfügbarkeitslampe steuert, damit niemand in ein Meeting platzt."
+      },
+      "portfolio": {
+        "desc": "Diese Website: Angular mit Prerendering, Transloco, Vitest, Storybook und einer CI-Pipeline."
+      },
+      "dotfiles": {
+        "desc": "Mein Linux-Setup als Code: Shell-Konfiguration und Tooling, versioniert und auf jeder Maschine reproduzierbar."
+      }
+    }
+  },
+  "articles": {
+    "title": "Was ich geschrieben habe",
+    "items": {
+      "serverless-functions-k8s": {
+        "title": "Serverless Functions auf Kubernetes: Welche Open-Source-Lösung ist die richtige?",
+        "excerpt": "Knative, OpenWhisk, OpenFaaS, Fission und Kubeless im systematischen Vergleich nach neun Kriterien, und warum Fission am Ende die Nase vorn hat."
+      },
+      "iot-buttons": {
+        "title": "Prozessverbesserungen durch IoT-Buttons",
+        "excerpt": "Wie IoT-Buttons eingefahrene Prozesse digitalisieren, von der Hauspost-Verteilung bis zum virtuellen Empfang, umgesetzt auf AWS."
+      }
+    }
+  },
+  "contact": {
+    "title": "Hallo ",
+    "ital": "sagen",
+    "title_end": ".",
+    "sub": "Ich spreche gerne über Cloud-Infrastruktur, Architektur oder dein aktuelles Nebenprojekt. Kein Pitch nötig, schreib einfach.",
+    "email_lbl": "Schreib mir eine E-Mail",
+    "location_lbl": "Standort",
+    "location_val": "München, Deutschland",
+    "name": "Name",
+    "email": "E-Mail",
+    "subject": "Betreff",
+    "weekday": "Wochentag von morgen",
+    "weekday_hint": "(kurzer Menschen-Check)",
+    "weekday_ph": "z. B. {{ day }}",
+    "message": "Nachricht",
+    "name_ph": "Dein Name",
+    "subject_ph": "Eine Frage, eine Idee, ein Hallo…",
+    "message_ph": "Worum geht's?",
+    "send": "Nachricht senden",
+    "unavailable": "Derzeit nicht verfügbar",
+    "form_note_pre": "Das Formular ist noch nicht aktiv. Schreib mir direkt an",
+    "form_note_post": ".",
+    "err_required": "Pflichtfeld",
+    "err_email": "Ungültige E-Mail-Adresse",
+    "err_wd_req": "Pflichtfeld",
+    "err_wd_wrong": "Das ist nicht der Wochentag von morgen",
+    "form_show": "Kontaktformular anzeigen",
+    "form_hide": "Kontaktformular ausblenden"
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "imprint_url": "/impressum.html",
+    "privacy_url": "/datenschutz.html",
+    "privacy": "Datenschutz",
+    "built": {
+      "pre": "Mit",
+      "post": "in München entwickelt."
+    }
+  }
+}

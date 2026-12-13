@@ -1,0 +1,88 @@
+// Design tokens. Components use these custom properties instead of hard-coded colors.
+
+:root {
+  --bg-dark: #ffffff;
+  --bg-dark-2: #f3f4f7;
+  --card-dark: #ffffff;
+  --card-dark-2: #f8fafc;
+  --border-dark: #e5e7eb;
+  --border-dark-strong: #d1d5db;
+  --text-dark: #0b0f1a;
+  --text-dark-muted: #5a6374;
+  --text-dark-dim: #656d7c;
+
+  --bg-light: #f3f4f7;
+  --bg-light-2: #ffffff;
+  --card-light: #ffffff;
+  --border-light: #e5e7eb;
+  --text-light: #0b0f1a;
+  --text-light-muted: #5a6374;
+
+  --accent: #2f7bff;
+  --accent-2: #4f93ff;
+  --accent-rgb: 47 123 255;
+  // Accent as text color; darker than --accent to reach 4.5:1 contrast.
+  --accent-text: #1d63db;
+  // Background for the contact panel, dark enough for white text.
+  --accent-strong: #1d5bd0;
+
+  --status-active: #15803d;
+  --status-progress: #c2410c;
+  --status-planned: #ffae00;
+
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --ghost-bg: rgba(15, 23, 42, 0.05);
+  --ghost-bg-hover: rgba(15, 23, 42, 0.09);
+  --bar-track: rgba(15, 23, 42, 0.16);
+  --stripe-color: rgba(15, 23, 42, 0.04);
+  --photo-grad-from: #eef1f6;
+  --photo-grad-to: #ffffff;
+  --body-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+
+  // Backdrops behind project and article artwork (not interface colors).
+  --thumb-slate: linear-gradient(135deg, #1e293b, #0f172a);
+  --thumb-navy: linear-gradient(135deg, #1a1a2e, #16213e);
+  --thumb-sage: linear-gradient(135deg, #d9e6dd, #aac8b8);
+  --thumb-mint: linear-gradient(135deg, #cfe8e0, #98c9bb);
+  --thumb-peach: linear-gradient(135deg, #ffe8d6, #f4c89e);
+}
+
+[data-theme="dark"] {
+  --bg-dark: #0a0e1a;
+  --bg-dark-2: #0e1322;
+  --card-dark: #141a2c;
+  --card-dark-2: #1a2138;
+  --border-dark: rgba(255, 255, 255, 0.07);
+  --border-dark-strong: rgba(255, 255, 255, 0.12);
+  --text-dark: #ffffff;
+  --text-dark-muted: #8b95ad;
+  --text-dark-dim: #8a94ad;
+
+  --accent-text: #5c95ff;
+  --status-active: #22c55e;
+  --status-progress: #f97316;
+  --status-planned: #ca8a04;
+
+  --header-bg: rgba(10, 14, 26, 0.72);
+  --ghost-bg: rgba(255, 255, 255, 0.04);
+  --ghost-bg-hover: rgba(255, 255, 255, 0.08);
+  --bar-track: rgba(255, 255, 255, 0.16);
+  --stripe-color: rgba(255, 255, 255, 0.025);
+  --photo-grad-from: #1a2138;
+  --photo-grad-to: #0e1322;
+  --body-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+
+  // Pastel backdrops dimmed so they don't glare on dark pages.
+  --thumb-sage: linear-gradient(135deg, #a9bcae, #7f9e8e);
+  --thumb-mint: linear-gradient(135deg, #a3c2b8, #729f92);
+  --thumb-peach: linear-gradient(135deg, #d6bfae, #c09a76);
+}
+
+// Material overrides for data-theme="dark"
+[data-theme="dark"] {
+  // Tooltip surface
+  --mat-tooltip-container-color: var(--card-dark-2);
+  --mat-tooltip-supporting-text-color: var(--text-dark-muted);
+  // Ripple
+  --mat-ripple-color: rgba(255, 255, 255, 0.06);
+}

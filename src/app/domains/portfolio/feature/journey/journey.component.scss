@@ -1,0 +1,178 @@
+@use "../../../../../styles/breakpoints" as bp;
+
+.timeline {
+  position: relative;
+  max-width: 760px;
+  padding-left: 28px;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--border-dark-strong), var(--border-dark));
+  }
+}
+
+.tl-item {
+  position: relative;
+  padding-bottom: 36px;
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+// Centered on the role title's first line (card padding + half the line box).
+.tl-dot {
+  position: absolute;
+  left: -28px;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  border: 2px solid var(--border-dark-strong);
+
+  // Accent only marks ongoing roles.
+  .current & {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.18);
+  }
+}
+
+.tl-card {
+  background: var(--card-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 22px 26px;
+}
+
+.tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.tl-role {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.tl-period {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--text-dark-muted);
+  letter-spacing: 0.04em;
+  background: var(--ghost-bg);
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+
+  .current & {
+    background: var(--accent-strong);
+    color: #fff;
+  }
+}
+
+.tl-org {
+  color: var(--text-dark-muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  mat-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  // Entries without a description (the degree) end here.
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.tl-desc {
+  color: var(--text-dark-muted);
+  font-size: 14px;
+  line-height: 1.65;
+  // ~75 characters per line: Plus Jakarta is narrow, so 1ch here is wider than its average glyph.
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  list-style: none;
+}
+// Same treatment as the project card tags.
+.tl-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: rgb(var(--accent-rgb) / 0.08);
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  transition: gap 0.15s;
+
+  mat-icon {
+    width: 14px;
+    height: 14px;
+  }
+  &:hover {
+    gap: 8px;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// Touch: 44px tall tap target for the article link.
+@media (pointer: coarse) {
+  .tl-link {
+    min-height: 44px;
+  }
+}
+
+// Phones: pill below the title, narrower timeline gutter (dot stays on the line: dot left = -gutter).
+@media (max-width: bp.$sm) {
+  .timeline {
+    padding-left: 20px;
+  }
+  .tl-dot {
+    left: -20px;
+    top: 22px;
+  }
+  .tl-card {
+    padding: 20px 18px;
+  }
+  .tl-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

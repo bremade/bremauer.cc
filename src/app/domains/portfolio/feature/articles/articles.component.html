@@ -1,0 +1,14 @@
+<section class="articles" id="blog">
+  <div class="container">
+    <div class="articles-head">
+      <div>
+        <h2 class="section-title">{{ "articles.title" | transloco }}</h2>
+      </div>
+    </div>
+    <div class="articles-grid">
+      @for (a of articles; track a.id) {
+        <app-article-card [article]="a" />
+      }
+    </div>
+  </div>
+</section>

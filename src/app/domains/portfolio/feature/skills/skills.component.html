@@ -1,0 +1,124 @@
+<section class="arsenal" id="skills">
+  <div class="container">
+    <app-section-header [title]="'skills.title' | transloco" [sub]="'skills.sub' | transloco" />
+
+    <details class="level-guide">
+      <summary>
+        <mat-icon svgIcon="chevron-right" />
+        {{ "skills.proficiency_guide" | transloco }}
+      </summary>
+      <dl class="level-guide-list">
+        @for (level of proficiencyLevels; track level; let i = $index) {
+          <div class="level-guide-row">
+            <dt>
+              <span class="level-meter" aria-hidden="true">
+                @for (step of meterSteps; track step) {
+                  <span [class.on]="step <= proficiencyLevels.length - i"></span>
+                }
+              </span>
+              {{ "skills.level." + level + ".label" | transloco }}
+            </dt>
+            <dd>{{ "skills.level." + level + ".desc" | transloco }}</dd>
+          </div>
+        }
+      </dl>
+    </details>
+
+    <mat-button-toggle-group
+      class="filter-pills arsenal-pills"
+      hideSingleSelectionIndicator
+      [value]="activeFilter()"
+      (change)="setFilter($event.value)"
+    >
+      @for (filter of skillFilters; track filter) {
+        <mat-button-toggle [value]="filter">
+          {{ "skills.filter." + filter | transloco }}
+        </mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+
+    <p class="arsenal-count" aria-live="polite">
+      {{ "skills.count" | transloco: { shown: visible().length, total: totalSkills } }}
+    </p>
+
+    <div class="arsenal-grid" role="list" #grid>
+      @for (skill of pagedVisible(); track skill.id) {
+        <app-skill-card role="listitem" [skill]="skill" />
+      }
+    </div>
+
+    @if (pages().length > 1) {
+      <nav class="arsenal-pager" [attr.aria-label]="'skills.pager_nav' | transloco">
+        <button
+          class="pager-btn"
+          (click)="goToPage(currentPage() - 1)"
+          [attr.aria-disabled]="currentPage() === 1"
+          [attr.aria-label]="'skills.pager_prev' | transloco"
+        >
+          <mat-icon svgIcon="chevron-left" />
+        </button>
+        @for (p of pages(); track p) {
+          <button
+            class="pager-num"
+            [class.active]="p === currentPage()"
+            [attr.aria-current]="p === currentPage() ? 'page' : null"
+            (click)="goToPage(p)"
+          >
+            {{ p }}
+          </button>
+        }
+        <button
+          class="pager-btn"
+          (click)="goToPage(currentPage() + 1)"
+          [attr.aria-disabled]="currentPage() === pageCount()"
+          [attr.aria-label]="'skills.pager_next' | transloco"
+        >
+          <mat-icon svgIcon="chevron-right" />
+        </button>
+      </nav>
+    }
+
+    <div class="certs-divider">
+      <span>{{ "skills.creds" | transloco }}</span>
+    </div>
+    <div class="cert-grid">
+      @for (c of certs; track c.name) {
+        @if (c.status === "active" && c.link) {
+          <a [href]="c.link" target="_blank" rel="noopener" class="cert-card active">
+            <ng-container [ngTemplateOutlet]="certBody" [ngTemplateOutletContext]="{ c }" />
+            <span class="visually-hidden">{{ "skills.cert.new_tab" | transloco }}</span>
+          </a>
+        } @else {
+          <div class="cert-card">
+            <ng-container [ngTemplateOutlet]="certBody" [ngTemplateOutletContext]="{ c }" />
+          </div>
+        }
+      }
+    </div>
+
+    @for (c of plannedCerts; track c.name) {
+      <p class="cert-next">
+        <span class="cert-next-label">{{ "skills.cert.next" | transloco }}:</span>
+        {{ c.name }} · {{ c.org }}
+      </p>
+    }
+
+    <ng-template #certBody let-c="c">
+      <div class="cert-icon">
+        <mat-icon [svgIcon]="c.icon" />
+      </div>
+      <div class="cert-text">
+        <div class="cert-name">{{ c.name }}</div>
+        <div class="cert-org">{{ c.org }}</div>
+        <div class="cert-badge" [class]="c.status">
+          <span class="badge-dot"></span>{{ "skills.cert." + c.status | transloco
+          }}{{
+            c.validUntil
+              ? " · " + ("skills.cert.valid_until" | transloco: { year: c.validUntil })
+              : ""
+          }}
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</section>

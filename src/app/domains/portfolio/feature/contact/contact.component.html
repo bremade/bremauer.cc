@@ -1,0 +1,167 @@
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h3>
+          {{ "contact.title" | transloco }}<span class="ital">{{ "contact.ital" | transloco }}</span
+          >{{ "contact.title_end" | transloco }}
+        </h3>
+        <p>{{ "contact.sub" | transloco }}</p>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="ic"><mat-icon svgIcon="mail" /></div>
+            <div>
+              <div class="lbl">{{ "contact.email_lbl" | transloco }}</div>
+              <a class="val" [href]="'mailto:' + owner.email">{{ owner.email }}</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ic"><mat-icon svgIcon="pin" /></div>
+            <div>
+              <div class="lbl">{{ "contact.location_lbl" | transloco }}</div>
+              <div class="val">{{ "contact.location_val" | transloco }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a
+            [href]="owner.social.github"
+            class="social-btn"
+            [attr.aria-label]="'GitHub ' + ('skills.cert.new_tab' | transloco)"
+            target="_blank"
+            rel="noopener"
+            ><mat-icon svgIcon="github"
+          /></a>
+          <a
+            [href]="owner.social.linkedin"
+            class="social-btn"
+            [attr.aria-label]="'LinkedIn ' + ('skills.cert.new_tab' | transloco)"
+            target="_blank"
+            rel="noopener"
+            ><mat-icon svgIcon="linkedin"
+          /></a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <button
+          type="button"
+          class="btn btn-ghost-dark form-toggle"
+          aria-controls="contact-form-panel"
+          [attr.aria-expanded]="formOpen()"
+          (click)="toggleForm()"
+        >
+          {{ (formOpen() ? "contact.form_hide" : "contact.form_show") | transloco }}
+        </button>
+        <div id="contact-form-panel" class="form-panel" [class.is-open]="formOpen()">
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <!-- Shown first, so visitors learn the form cannot send before they type. -->
+            <p class="form-note" id="contact-form-note">
+              {{ "contact.form_note_pre" | transloco }}
+              <a [href]="'mailto:' + owner.email">{{ owner.email }}</a
+              >{{ "contact.form_note_post" | transloco }}
+            </p>
+            <div class="form-row">
+              <div class="field">
+                <label class="field-label" for="contact-name">{{
+                  "contact.name" | transloco
+                }}</label>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="contact-name"
+                    formControlName="name"
+                    [placeholder]="'contact.name_ph' | transloco"
+                    autocomplete="name"
+                  />
+                  <mat-error>{{ "contact.err_required" | transloco }}</mat-error>
+                </mat-form-field>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="contact-email">{{
+                  "contact.email" | transloco
+                }}</label>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                  <input
+                    matInput
+                    id="contact-email"
+                    type="email"
+                    formControlName="email"
+                    placeholder="email@example.com"
+                    autocomplete="email"
+                  />
+                  <mat-error>
+                    @if (form.get("email")?.hasError("required")) {
+                      {{ "contact.err_required" | transloco }}
+                    } @else {
+                      {{ "contact.err_email" | transloco }}
+                    }
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-subject">{{
+                "contact.subject" | transloco
+              }}</label>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="contact-subject"
+                  formControlName="subject"
+                  [placeholder]="'contact.subject_ph' | transloco"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-weekday">
+                {{ "contact.weekday" | transloco }}
+                <span class="field-label-hint">{{ "contact.weekday_hint" | transloco }}</span>
+              </label>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <input
+                  matInput
+                  id="contact-weekday"
+                  formControlName="weekday"
+                  [placeholder]="'contact.weekday_ph' | transloco: { day: tomorrowLabel() }"
+                  autocomplete="off"
+                />
+                <mat-error>
+                  @if (form.get("weekday")?.hasError("required")) {
+                    {{ "contact.err_wd_req" | transloco }}
+                  } @else {
+                    {{ "contact.err_wd_wrong" | transloco }}
+                  }
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contact-message">{{
+                "contact.message" | transloco
+              }}</label>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <textarea
+                  matInput
+                  id="contact-message"
+                  formControlName="message"
+                  [placeholder]="'contact.message_ph' | transloco"
+                  rows="5"
+                ></textarea>
+                <mat-error>{{ "contact.err_required" | transloco }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- TODO: enable and label with contact.send once messages can be delivered. -->
+            <button type="submit" class="submit-btn" disabled aria-describedby="contact-form-note">
+              {{ "contact.unavailable" | transloco }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
