@@ -223,7 +223,7 @@ importers:
     devDependencies:
       '@analogjs/storybook-angular':
         specifier: ^3.1.0
-        version: 3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)))(@storybook/angular@11.0.5(2dbcabc11e1c52d5c723aeed0ed823dc))(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)))(@storybook/angular@11.0.5(1a2df1962c450bddbf6498c86900b441))(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       '@analogjs/vite-plugin-angular':
         specifier: ^3.1.0
         version: 3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
@@ -259,7 +259,7 @@ importers:
         version: 1.66.0
       '@storybook/angular':
         specifier: 11.0.5
-        version: 11.0.5(2dbcabc11e1c52d5c723aeed0ed823dc)
+        version: 11.0.5(1a2df1962c450bddbf6498c86900b441)
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -285,8 +285,8 @@ importers:
         specifier: ^1.109.0
         version: 1.109.0
       storybook:
-        specifier: ^11.0.5
-        version: 11.0.5(prettier@3.10.2)(react@19.3.1)
+        specifier: ^11.0.7
+        version: 11.0.7(prettier@3.10.2)(react@19.3.1)
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -5974,8 +5974,8 @@ packages:
     resolution: {integrity: sha512-eCPu1qRxPVkl5605OTWF8Wz40b4Mf45NY5LQmVPQ599knfs5QhASUm9GbJ5BDMDOXgrnh0wyEdvzmL//YMlw0A==}
     engines: {node: '>=18'}
 
-  storybook@11.0.5:
-    resolution: {integrity: sha512-Qiz/9POV4OBDEPXPVE7KgRVKThXiqRZPiJ8JNyZgYqoTDb/kaNWB5xfviUUqG3E4UoIXuE+fsAgq5qutDdH0xw==}
+  storybook@11.0.7:
+    resolution: {integrity: sha512-3oejecD4iSB2OZEU60J9rETtvFzcUV0B9KunnAqbBDLd8sQLvESdJXNfJzqUNiFVVrpp9UhQ6Qvbj6UVTjXWIg==}
     hasBin: true
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
@@ -6596,13 +6596,13 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@analogjs/storybook-angular@3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)))(@storybook/angular@11.0.5(2dbcabc11e1c52d5c723aeed0ed823dc))(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@analogjs/storybook-angular@3.1.0(@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)))(@storybook/angular@11.0.5(1a2df1962c450bddbf6498c86900b441))(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@analogjs/vite-plugin-angular': 3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
-      '@storybook/angular': 11.0.5(2dbcabc11e1c52d5c723aeed0ed823dc)
-      '@storybook/builder-vite': 11.0.5(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+      '@storybook/angular': 11.0.5(1a2df1962c450bddbf6498c86900b441)
+      '@storybook/builder-vite': 11.0.5(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       obug: 2.2.1
-      storybook: 11.0.5(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.7(prettier@3.10.2)(react@19.3.1)
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
 
   '@analogjs/vite-plugin-angular@3.1.0(@angular/build@22.3.1(61ca424905f859830f41416f270cbdc5))(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
@@ -9333,7 +9333,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/angular@11.0.5(2dbcabc11e1c52d5c723aeed0ed823dc)':
+  '@storybook/angular@11.0.5(1a2df1962c450bddbf6498c86900b441)':
     dependencies:
       '@angular-devkit/architect': 0.2203.1(chokidar@6.0.0)
       '@angular-devkit/build-angular': 22.3.1(6827ce6c5793095e59eda568aa891490)
@@ -9344,9 +9344,9 @@ snapshots:
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)
       '@angular/platform-browser': 22.3.3(@angular/animations@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
       '@angular/platform-browser-dynamic': 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.3)(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/animations@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))
-      '@storybook/builder-webpack5': 11.0.5(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)
+      '@storybook/builder-webpack5': 11.0.5(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)
       rxjs: 7.8.2
-      storybook: 11.0.5(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.7(prettier@3.10.2)(react@19.3.1)
       telejson: 8.0.0
       ts-dedent: 2.3.0
       tsconfig-paths-webpack-plugin: 4.2.0
@@ -9377,14 +9377,14 @@ snapshots:
       - utf-8-validate
       - webpack-cli
 
-  '@storybook/builder-vite@11.0.5(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@storybook/builder-vite@11.0.5(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
-      storybook: 11.0.5(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.7(prettier@3.10.2)(react@19.3.1)
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
 
-  '@storybook/builder-webpack5@11.0.5(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)':
+  '@storybook/builder-webpack5@11.0.5(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)':
     dependencies:
-      '@storybook/core-webpack': 11.0.5(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))
+      '@storybook/core-webpack': 11.0.5(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))
       case-sensitive-paths-webpack-plugin: 2.4.0
       cjs-module-lexer: 1.4.3
       css-loader: 7.1.5(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
@@ -9393,7 +9393,7 @@ snapshots:
       html-webpack-plugin: 5.6.8(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       magic-string: 1.4.5
       semver: 7.8.6
-      storybook: 11.0.5(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.7(prettier@3.10.2)(react@19.3.1)
       style-loader: 4.0.0(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       terser-webpack-plugin: 5.6.1(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(webpack@5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       webpack: 5.113.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)
@@ -9424,9 +9424,9 @@ snapshots:
       - utf-8-validate
       - webpack-cli
 
-  '@storybook/core-webpack@11.0.5(storybook@11.0.5(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/core-webpack@11.0.5(storybook@11.0.7(prettier@3.10.2)(react@19.3.1))':
     dependencies:
-      storybook: 11.0.5(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.7(prettier@3.10.2)(react@19.3.1)
       ts-dedent: 2.3.0
 
   '@storybook/global@5.0.0': {}
@@ -12155,7 +12155,7 @@ snapshots:
 
   stdin-discarder@0.3.2: {}
 
-  storybook@11.0.5(prettier@3.10.2)(react@19.3.1):
+  storybook@11.0.7(prettier@3.10.2)(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
