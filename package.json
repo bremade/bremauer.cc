@@ -59,7 +59,7 @@
     "@jsverse/transloco": "^8.4.1",
     "lucide-static": "^1.91.0",
     "rxjs": "^7.8.2",
-    "simple-icons": "^16.40.0",
+    "simple-icons": "^16.41.0",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
